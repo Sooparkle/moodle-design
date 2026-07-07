@@ -1,0 +1,213 @@
+/* 강의 상세 (#page-local-course-info .p_apply 재현) */
+
+.apply-detail .detail-top {
+  display: flex;
+  gap: var(--spacing-09);
+  align-items: flex-start;
+}
+
+.detail-thumbnail {
+  width: 47.5%; /* 원본 570/1200 비율 유지 */
+  flex-shrink: 0;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.detail-thumbnail .thumb {
+  display: block;
+  height: 320px;
+}
+
+.detail-info {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.detail-info .info-title {
+  font-size: var(--font-size-04);
+  font-weight: 600;
+  padding-right: 120px;
+}
+
+.btn-favorite {
+  position: absolute;
+  top: var(--spacing-01);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+.detail-info .info-list {
+  margin-top: var(--spacing-06);
+  border-top: 1px solid var(--border-1);
+}
+
+.detail-info .info-item {
+  display: flex;
+  gap: var(--spacing-05);
+  padding: var(--spacing-03) 0;
+  border-bottom: 1px solid var(--border-1);
+  font-size: var(--font-size-01);
+}
+
+.detail-info .item-label {
+  width: 96px;
+  flex-shrink: 0;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.detail-info .item-value {
+  color: var(--text-2);
+}
+
+.detail-info .info-price {
+  margin-top: var(--spacing-05);
+  text-align: right;
+  font-size: var(--font-size-03);
+  font-weight: 600;
+}
+
+.detail-info .info-btn-box {
+  display: flex;
+  gap: var(--spacing-03);
+  justify-content: flex-end;
+  margin-top: var(--spacing-05);
+}
+
+.detail-info .btn-apply {
+  width: 55%;
+  margin-top: var(--spacing-04);
+  margin-left: auto;
+  display: flex;
+  height: 48px;
+  font-size: var(--font-size-02);
+  font-weight: 600;
+}
+
+/* 하단 탭 + 패널 */
+.detail-bottom {
+  margin-top: var(--spacing-10);
+}
+
+.detail-tab {
+  display: flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+  overflow: hidden;
+}
+
+.detail-tab li {
+  flex: 1;
+}
+
+.detail-tab li button {
+  width: 100%;
+  padding: var(--spacing-05);
+  font-size: var(--font-size-02);
+  color: var(--text-3);
+  border-right: 1px solid var(--border-1);
+}
+
+.detail-tab li:last-child button {
+  border-right: none;
+}
+
+.detail-tab li.active button {
+  background: var(--white);
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+.detail-panel {
+  border: 1px solid var(--border-1);
+  border-top: none;
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  padding: var(--spacing-08) var(--spacing-07);
+}
+
+.detail-cont {
+  margin-bottom: var(--spacing-10);
+}
+
+.detail-cont:last-child {
+  margin-bottom: 0;
+}
+
+.detail-cont h3 {
+  font-size: var(--font-size-04);
+  font-weight: 600;
+  margin-bottom: var(--spacing-05);
+}
+
+.detail-cont > p {
+  font-size: var(--font-size-02);
+  color: var(--text-2);
+}
+
+.detail-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-06);
+}
+
+.detail-item {
+  border-radius: var(--card-radius);
+  background: var(--bg-section);
+  padding: var(--spacing-06);
+}
+
+.detail-item strong {
+  display: block;
+  font-size: var(--font-size-02);
+  margin-bottom: var(--spacing-04);
+}
+
+.detail-item ul {
+  padding-left: var(--spacing-04);
+}
+
+.detail-item li {
+  position: relative;
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+  padding: var(--spacing-01) 0 var(--spacing-01) var(--spacing-04);
+}
+
+.detail-item li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--action-blue);
+}
+
+@media (max-width: 1000px) {
+  .apply-detail .detail-top {
+    flex-direction: column;
+  }
+
+  .detail-thumbnail {
+    width: 100%;
+  }
+
+  .detail-info {
+    width: 100%;
+  }
+
+  .detail-info .btn-apply {
+    width: 100%;
+  }
+
+  .detail-items {
+    grid-template-columns: 1fr;
+  }
+}

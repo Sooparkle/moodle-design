@@ -1,0 +1,36 @@
+/* ============================================================
+   root — 특정 리뉴얼 버전에 속하지 않는 최상위 셸(버전 선택 허브) 전용 reset.
+   각 버전(app/basic 등)은 자기 자신의 tokens.css/base.css를 따로 로드한다.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕",
+    sans-serif;
+  color: #111827;
+  background: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

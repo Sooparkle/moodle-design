@@ -1,0 +1,127 @@
+/* ============================================================
+   landing — 버전 선택 허브 전용. 특정 리뉴얼 버전의 브랜드 토큰과
+   무관한 독립 팔레트를 쓴다 (버전마다 브랜드가 달라질 수 있으므로).
+   ============================================================ */
+
+.landing-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 88px 24px 96px;
+}
+
+.landing-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #6366f1;
+  margin-bottom: 12px;
+}
+
+.landing-page h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.landing-desc {
+  margin-top: 16px;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+.version-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.version-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 28px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+a.version-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+  transform: translateY(-2px);
+}
+
+.version-card.disabled {
+  background: #f9fafb;
+  cursor: default;
+}
+
+.version-status {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.version-status.pending {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.version-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.version-card.disabled h2 {
+  color: #9ca3af;
+}
+
+.version-tagline {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+}
+
+.version-card.disabled .version-tagline {
+  color: #9ca3af;
+}
+
+.version-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+  flex: 1;
+}
+
+.version-card.disabled p {
+  color: #9ca3af;
+}
+
+.version-card .version-cta {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+}
+
+@media (max-width: 640px) {
+  .landing-page {
+    padding: 56px 20px 72px;
+  }
+
+  .landing-page h1 {
+    font-size: 26px;
+  }
+}

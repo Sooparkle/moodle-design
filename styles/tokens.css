@@ -1,0 +1,84 @@
+/* ============================================================
+   kpbma(tubelearn) 리뉴얼 디자인 토큰
+   근거: design_guideline.md (Okabe-Ito 상태색 / 8px 배수 spacing /
+         1.25 타이포 스케일) + site-analysis/DESIGN-SYSTEM.md §2.2
+         하드코딩 팔레트의 토큰화.
+   이 파일은 이후 Moodle theme/mercury/style/common.css 상단에
+   그대로 복사해 쓸 수 있는 형태를 유지한다.
+   ============================================================ */
+
+:root {
+  /* ---------- 1. Primitive: Okabe-Ito 8색 (색맹 안전) ---------- */
+  --primitive-orange: #E69F00;
+  --primitive-skyblue: #56B4E9;
+  --primitive-bluishgreen: #009E73;
+  --primitive-yellow: #F0E442;
+  --primitive-blue: #0072B2;
+  --primitive-vermillion: #D55E00;
+  --primitive-redpurple: #CC79A7;
+  --primitive-black: #000000;
+
+  /* ---------- 2. Spacing: 2/4/8배수 ---------- */
+  --spacing-01: 2px;
+  --spacing-02: 4px;
+  --spacing-03: 8px;
+  --spacing-04: 12px;
+  --spacing-05: 16px;
+  --spacing-06: 24px;
+  --spacing-07: 32px;
+  --spacing-08: 40px;
+  --spacing-09: 48px;
+  --spacing-10: 64px;
+
+  /* ---------- 3. Typography: base 16px × 1.25 (Major Third) ---------- */
+  --font-size-01: 13px;
+  --font-size-02: 16px;
+  --font-size-03: 20px;
+  --font-size-04: 25px;
+  --font-size-05: 31px;
+  --font-size-06: 39px;
+  --line-height-body: 1.5;
+
+  /* ---------- 4. Semantic 상태색: Subtle / Primary / Strong ----------
+     Strong = 텍스트용(흰 배경 대비 ≥4.5:1)
+     Primary = 아이콘/테두리용(≥3:1)
+     Subtle  = 배경 틴트용
+     Warning 원색 텍스트 사용 금지 — 항상 subtle 배경 + strong 텍스트 조합 */
+  --info-primary: var(--primitive-blue);   /* 5.19:1, AA 본문 통과 */
+  --info-strong: var(--primitive-blue);
+  --info-subtle: #E8F3FA;
+  --success-primary: var(--primitive-bluishgreen); /* 3.42:1, UI 요소용 */
+  --success-strong: #00754F;               /* 5.74:1 */
+  --success-subtle: #E3F5EF;
+  --warning-primary: var(--primitive-orange); /* 2.25:1, 장식/틴트 전용 */
+  --warning-strong: #8A5A00;               /* 5.93:1 */
+  --warning-subtle: #FDF1DC;
+  --danger-primary: var(--primitive-vermillion); /* 3.87:1, UI 요소용 */
+  --danger-strong: #C34700;                /* 4.97:1 */
+  --danger-subtle: #FBE9E0;
+
+  /* ---------- 5. Brand: 기존 하드코딩 hex의 토큰화 ---------- */
+  --brand-navy: #004096;         /* 강의 제목바 텍스트, 날짜, 토글 ON */
+  --brand-navy-strong: #00205c;  /* primary 버튼, 카테고리 상단 보더 */
+  --action-blue: #007BC2;        /* 검색 버튼, 팁 more, 토글 */
+  --highlight-blue: #1967d2;     /* hover, 드롭다운 active, 상세 탭 */
+  --accent-orange: #ee6a50;      /* 신청중 배지, 신청하기 CTA */
+
+  /* ---------- 6. Neutral: 텍스트/배경/보더 ---------- */
+  --text-1: #000000;             /* 제목/본문 최상위 */
+  --text-2: #333333;             /* 본문 */
+  --text-3: #666666;             /* 라벨/보조 */
+  --text-muted: #888888;         /* 마감 배지, 비활성 */
+  --bg-page: #f9fafb;            /* 상세 셸 전체 배경 */
+  --bg-card: #f5f6fa;            /* 카드/탭 비활성/섹션 */
+  --bg-section: #f8f8f8;         /* review/detail_item */
+  --bg-chip: #ecf0f5;            /* lnb 드롭다운, select */
+  --border-1: #e7e7e7;           /* 기본 구분선 */
+  --border-2: #d5d5d5;           /* 입력/셀렉트 보더 */
+  --white: #ffffff;
+
+  /* ---------- 7. 공통 이펙트 ---------- */
+  --card-radius: 10px;
+  --card-shadow: 0 2px 29px 0 rgba(70, 70, 70, 0.09);
+  --input-radius: 5px;
+}

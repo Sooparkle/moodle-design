@@ -1,0 +1,154 @@
+/* 강의 목록 (#page-local-course-list 재현) */
+
+.arrange-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-04);
+  margin-bottom: var(--spacing-06);
+}
+
+.arrange-top .search-select {
+  width: 180px;
+  height: 44px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  padding: 0 var(--spacing-04);
+  background-color: var(--white);
+}
+
+.arrange-top .dropbtn {
+  height: 44px;
+  padding: 0 var(--spacing-05);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  font-size: var(--font-size-01);
+  color: var(--text-2);
+}
+
+.arrange-top .arrange-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+}
+
+/* 카드 그리드 — 원본 35px 25px → 토큰 스냅 32/24 */
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-07) var(--spacing-06);
+  padding-top: var(--spacing-05);
+  border-top: 1px solid var(--border-1);
+}
+
+.course-item .course-img {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.course-item .course-img a {
+  display: block;
+}
+
+.course-item .thumb {
+  display: block;
+  width: 100%;
+  height: 200px;
+}
+
+.course-item .classify {
+  position: absolute;
+  top: var(--spacing-04);
+  left: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--input-radius);
+  background: rgba(69, 67, 66, 0.9);
+  color: var(--white);
+  font-size: var(--font-size-01);
+}
+
+.course-item .application {
+  position: absolute;
+  left: var(--spacing-04);
+  bottom: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--input-radius);
+  background: rgba(136, 136, 136, 0.9);
+  color: var(--white);
+  font-size: var(--font-size-01);
+  font-weight: 500;
+}
+
+.course-item .application.active {
+  background: var(--accent-orange); /* 신청중 = 브랜드 CTA 주황 */
+}
+
+.course-item .course-title {
+  margin-top: var(--spacing-04);
+}
+
+.course-item .course-title a {
+  font-size: var(--font-size-02);
+  font-weight: 500;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-item .course-info {
+  margin-top: var(--spacing-03);
+  display: table;
+}
+
+.course-item .course-info li {
+  display: table-row;
+  font-size: var(--font-size-01);
+}
+
+.course-item .course-info li span {
+  display: table-cell;
+  color: var(--text-3);
+  padding: var(--spacing-01) var(--spacing-05) var(--spacing-01) 0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.course-item .course-info li em {
+  display: table-cell;
+  font-style: normal;
+  color: var(--text-2);
+  padding: var(--spacing-01) 0;
+}
+
+@media (max-width: 1200px) {
+  .course-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+
+  .arrange-top {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .arrange-top .search-select {
+    width: 100%;
+  }
+}

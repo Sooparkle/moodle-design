@@ -1,0 +1,108 @@
+/* 인덱스(시안 허브) 전용 */
+
+.page-home {
+  padding: var(--spacing-10) var(--spacing-05);
+}
+
+.page-home .home-eyebrow {
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: var(--action-blue);
+  margin-bottom: var(--spacing-03);
+}
+
+.page-home h1 {
+  font-size: var(--font-size-05);
+  font-weight: 700;
+  color: var(--brand-navy-strong);
+}
+
+.page-home .home-desc {
+  margin-top: var(--spacing-04);
+  max-width: 640px;
+  color: var(--text-3);
+  font-size: var(--font-size-02);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-06);
+  margin-top: var(--spacing-08);
+}
+
+.home-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  height: 100%;
+  padding: var(--spacing-06);
+  border-radius: var(--card-radius);
+  background: var(--white);
+  border: 1px solid var(--border-1);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.15s;
+}
+
+.home-grid a:hover {
+  border-color: var(--highlight-blue);
+}
+
+.home-grid .home-no {
+  font-size: var(--font-size-01);
+  font-weight: 700;
+  color: var(--accent-orange);
+}
+
+.home-grid strong {
+  font-size: var(--font-size-03);
+  color: var(--text-1);
+}
+
+.home-grid .home-card-desc {
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+  flex: 1;
+}
+
+.home-grid code {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.home-tokens {
+  margin-top: var(--spacing-10);
+  padding: var(--spacing-07);
+  border-radius: var(--card-radius);
+  background: var(--bg-page);
+}
+
+.home-tokens h2 {
+  font-size: var(--font-size-03);
+  margin-bottom: var(--spacing-03);
+}
+
+.home-tokens p {
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+  max-width: 640px;
+}
+
+.home-tokens .token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-04);
+  margin-top: var(--spacing-05);
+}
+
+@media (max-width: 1000px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
