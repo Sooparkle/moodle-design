@@ -1,0 +1,272 @@
+/* ============================================================
+   v2 재설계 전용 스타일 — tokens.css/base.css/layout.css는 그대로
+   재사용하고, IA/컴포넌트가 실제로 바뀌는 부분만 여기에 정의한다.
+   근거: docs/design_guideline_v2.md
+   ============================================================ */
+
+/* ---------------- 강의목록: 표시 속성별 필터 바 (§4.1) ---------------- */
+
+.v2-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-03);
+  padding-bottom: var(--spacing-06);
+  margin-bottom: var(--spacing-06);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v2-filter-bar select,
+.v2-filter-bar button {
+  height: 40px;
+  padding: 0 var(--spacing-04);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  font-size: var(--font-size-01);
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+}
+
+/* ---------------- 강의목록: 카드 전체 클릭 (§3.1) ---------------- */
+
+.v2-course-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-07) var(--spacing-06);
+}
+
+.v2-course-card {
+  position: relative;
+  border-radius: var(--card-radius);
+  background: var(--white);
+  border: 1px solid var(--border-1);
+  overflow: hidden;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.v2-course-card:hover {
+  border-color: var(--highlight-blue);
+  box-shadow: var(--card-shadow);
+}
+
+.v2-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.v2-card-media {
+  position: relative;
+}
+
+.v2-card-media .thumb {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+.v2-card-media .classify {
+  position: absolute;
+  top: var(--spacing-04);
+  left: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--input-radius);
+  background: rgba(69, 67, 66, 0.9);
+  color: var(--white);
+  font-size: var(--font-size-01);
+}
+
+.v2-card-media .application {
+  position: absolute;
+  left: var(--spacing-04);
+  bottom: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--input-radius);
+  background: rgba(136, 136, 136, 0.9);
+  color: var(--white);
+  font-size: var(--font-size-01);
+  font-weight: 500;
+}
+
+.v2-card-media .application.active {
+  background: var(--accent-orange);
+}
+
+.v2-card-body {
+  padding: var(--spacing-05) var(--spacing-05) var(--spacing-06);
+}
+
+.v2-card-title {
+  font-size: var(--font-size-02);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v2-card-meta {
+  margin-top: var(--spacing-03);
+  display: table;
+}
+
+.v2-card-meta li {
+  display: table-row;
+  font-size: var(--font-size-01);
+}
+
+.v2-card-meta li span {
+  display: table-cell;
+  color: var(--text-3);
+  padding: var(--spacing-01) var(--spacing-05) var(--spacing-01) 0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.v2-card-meta li em {
+  display: table-cell;
+  font-style: normal;
+  color: var(--text-2);
+  padding: var(--spacing-01) 0;
+}
+
+@media (max-width: 1200px) {
+  .v2-course-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .v2-course-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- 강의(수강): 이어서 학습하기 배너 (§4.3) ---------------- */
+
+.v2-resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-06);
+  padding: var(--spacing-07);
+  border-radius: var(--card-radius);
+  background: var(--brand-navy-strong);
+  color: var(--white);
+  margin-bottom: var(--spacing-06);
+}
+
+.v2-resume-eyebrow {
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: #b9c8ea;
+  margin-bottom: var(--spacing-02);
+}
+
+.v2-resume-title {
+  font-size: var(--font-size-03);
+  font-weight: 700;
+}
+
+.v2-resume-sub {
+  margin-top: var(--spacing-02);
+  font-size: var(--font-size-01);
+  color: #d7e0f2;
+}
+
+.v2-resume-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  padding: var(--spacing-04) var(--spacing-06);
+  border-radius: var(--input-radius);
+  background: var(--accent-orange);
+  color: var(--white);
+  font-weight: 600;
+  font-size: var(--font-size-02);
+  white-space: nowrap;
+}
+
+/* ---------------- 강의(수강): task-list 활동 행 (§3.2) ---------------- */
+
+.v2-task-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+  padding: var(--spacing-05) var(--spacing-06);
+  border-radius: var(--card-radius);
+  background: var(--bg-page);
+  margin-bottom: var(--spacing-03);
+}
+
+.v2-task-link {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-02);
+  color: var(--text-1);
+}
+
+.v2-task-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.v2-task-link:hover {
+  color: var(--highlight-blue);
+}
+
+.v2-task-status,
+.v2-task-action {
+  position: relative;
+  z-index: 1;
+}
+
+.v2-status-done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  color: var(--success-strong);
+  font-size: var(--font-size-01);
+  font-weight: 500;
+}
+
+.v2-task-action {
+  padding: var(--spacing-01) var(--spacing-03);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ---------------- 관리 화면: destructive 라벨 버튼 (§3.5) ---------------- */
+
+.v2-btn-danger-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  padding: var(--spacing-02) var(--spacing-03);
+  border-radius: var(--input-radius);
+  color: var(--danger-strong);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.v2-btn-danger-label:hover {
+  background: var(--danger-subtle);
+}
+
+/* ---------------- 질문 은행: 테이블 열 위계 (§4.6) ---------------- */
+
+.v2-col-emphasis {
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.v2-col-muted {
+  color: var(--text-muted);
+}
