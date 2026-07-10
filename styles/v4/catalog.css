@@ -1,0 +1,328 @@
+/* ============================================================
+   v4 카탈로그 — 강의 목록·강의 상세. "로비 톤"(brand-navy 강조,
+   v4-ai-course-card와 같은 카드 문법)을 유지해 v4 전체가 한 제품처럼
+   보이게 한다. 골격은 기존 셸 B(.catalog-wrap 등, layout.css)를 공유.
+   ============================================================ */
+
+.v4-catalog-wrap .side-title {
+  color: var(--brand-navy);
+  border-bottom-color: var(--brand-navy);
+}
+
+.v4-catalog-wrap .side-menu li a.active {
+  color: var(--action-blue);
+  font-weight: 600;
+}
+
+.v4-catalog-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  margin-bottom: var(--spacing-06);
+}
+
+.v4-catalog-filter-bar select,
+.v4-catalog-filter-bar button {
+  height: 40px;
+  padding: 0 var(--spacing-04);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  font-size: var(--font-size-01);
+  color: var(--text-2);
+}
+
+.v4-catalog-filter-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  margin-left: auto;
+}
+
+/* ---------- 강의 목록 카드 그리드 ---------- */
+
+.v4-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-06);
+  list-style: none;
+  padding-top: var(--spacing-05);
+  border-top: 1px solid var(--border-1);
+}
+
+.v4-course-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-1);
+  background: var(--white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.v4-course-card-link:hover {
+  border-color: var(--action-blue);
+  box-shadow: var(--card-shadow);
+}
+
+.v4-course-card-media {
+  position: relative;
+}
+
+.v4-course-card-media .thumb {
+  display: block;
+  width: 100%;
+  height: 160px;
+}
+
+.v4-course-card-classify {
+  position: absolute;
+  top: var(--spacing-04);
+  left: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--input-radius);
+  background: rgba(0, 32, 92, 0.85);
+  color: var(--white);
+  font-size: var(--font-size-01);
+}
+
+.v4-course-card-apply {
+  position: absolute;
+  left: var(--spacing-04);
+  bottom: var(--spacing-04);
+  padding: var(--spacing-01) var(--spacing-03);
+  border-radius: var(--input-radius);
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: var(--white);
+  background: rgba(102, 102, 102, 0.85);
+}
+
+.v4-course-card-apply.open {
+  background: var(--accent-orange);
+}
+
+.v4-course-card-body {
+  padding: var(--spacing-05);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  flex: 1;
+}
+
+.v4-course-card-title {
+  font-size: var(--font-size-02);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v4-course-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+  font-size: 12px;
+}
+
+.v4-course-card-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+  color: var(--text-3);
+}
+
+.v4-course-card-meta em {
+  font-style: normal;
+  color: var(--text-2);
+  text-align: right;
+}
+
+@media (max-width: 1200px) {
+  .v4-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .v4-course-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 강의 상세/신청 히어로 ---------- */
+
+.v4-apply-hero {
+  display: flex;
+  gap: var(--spacing-07);
+  padding-bottom: var(--spacing-07);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v4-apply-thumb {
+  width: 280px;
+  flex-shrink: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.v4-apply-thumb .thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+}
+
+.v4-apply-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.v4-apply-title {
+  font-size: var(--font-size-04);
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.v4-apply-favorite {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  margin-top: var(--spacing-03);
+  padding: var(--spacing-02) var(--spacing-03);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+.v4-apply-list {
+  margin-top: var(--spacing-05);
+  border-top: 1px solid var(--border-1);
+}
+
+.v4-apply-list li {
+  display: flex;
+  gap: var(--spacing-05);
+  padding: var(--spacing-03) 0;
+  border-bottom: 1px solid var(--border-1);
+  font-size: var(--font-size-01);
+}
+
+.v4-apply-list li span {
+  width: 100px;
+  flex-shrink: 0;
+  color: var(--text-3);
+}
+
+.v4-apply-list li em {
+  font-style: normal;
+  color: var(--text-2);
+}
+
+.v4-apply-price {
+  margin-top: var(--spacing-05);
+  font-size: var(--font-size-04);
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.v4-apply-actions {
+  display: flex;
+  gap: var(--spacing-03);
+  margin-top: var(--spacing-05);
+}
+
+.v4-apply-secondary {
+  padding: var(--spacing-03) var(--spacing-05);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  background: var(--white);
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.v4-apply-secondary:hover {
+  border-color: var(--action-blue);
+  color: var(--action-blue);
+}
+
+.v4-apply-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  margin-top: var(--spacing-04);
+  padding: var(--spacing-04) var(--spacing-08);
+  background: var(--brand-navy-strong);
+  color: var(--white);
+  font-size: var(--font-size-02);
+  font-weight: 700;
+  border-radius: var(--input-radius);
+  text-decoration: none;
+}
+
+.v4-apply-cta:hover {
+  background: var(--brand-navy);
+}
+
+/* ---------- 강좌소개 / 강의 목록 / 교재 정보 ---------- */
+
+.v4-apply-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-08);
+  padding-top: var(--spacing-07);
+}
+
+.v4-apply-sections h3 {
+  font-size: var(--font-size-03);
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: var(--spacing-04);
+}
+
+.v4-apply-sections > section > p {
+  color: var(--text-2);
+  line-height: var(--line-height-body);
+}
+
+.v4-curriculum-list {
+  list-style: none;
+  border-top: 1px solid var(--border-1);
+}
+
+.v4-curriculum-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-04);
+  padding: var(--spacing-04) 0;
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v4-curriculum-title {
+  font-size: var(--font-size-02);
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.v4-curriculum-meta {
+  flex-shrink: 0;
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .v4-apply-hero {
+    flex-direction: column;
+  }
+
+  .v4-apply-thumb {
+    width: 100%;
+  }
+}

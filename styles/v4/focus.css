@@ -1,0 +1,625 @@
+/* ============================================================
+   v4 몰입 학습 셸 — 크롬 없는 전용 셸(문서 §1.2).
+   콘텐츠가 주인공: 상단 진행바 + 단일 스테이지 + (선택) Q&A 패널.
+   토큰은 tokens.css 공유.
+   ============================================================ */
+
+.v4-focus-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+/* ---------- 상단 바 ---------- */
+
+.v4-focus-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v4-focus-progress {
+  height: 4px;
+  background: var(--bg-chip);
+}
+
+.v4-focus-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--action-blue);
+  transition: width 0.4s ease;
+}
+
+.v4-focus-topbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-03) var(--spacing-06);
+}
+
+.v4-focus-session {
+  font-size: var(--font-size-02);
+  font-weight: 700;
+  color: var(--brand-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v4-focus-position {
+  flex: 1;
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v4-focus-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  flex-shrink: 0;
+}
+
+.v4-focus-qa-toggle,
+.v4-focus-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  padding: var(--spacing-02) var(--spacing-04);
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  border-radius: var(--input-radius);
+  border: 1px solid var(--border-2);
+  background: var(--white);
+  color: var(--text-2);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.v4-focus-qa-toggle:hover,
+.v4-focus-exit:hover {
+  border-color: var(--action-blue);
+  color: var(--action-blue);
+}
+
+.v4-focus-qa-toggle.active {
+  background: var(--info-subtle);
+  border-color: var(--action-blue);
+  color: var(--info-strong);
+}
+
+/* ---------- 본문 ---------- */
+
+.v4-focus-body {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-06);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-07) var(--spacing-06) var(--spacing-09);
+}
+
+.v4-focus-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.v4-stage-card {
+  width: 100%;
+  max-width: 780px;
+  background: var(--white);
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: var(--spacing-07);
+  align-self: flex-start;
+}
+
+.v4-stage-eyebrow {
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: var(--spacing-03);
+}
+
+.v4-stage-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+  font-size: var(--font-size-04);
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: var(--spacing-05);
+}
+
+/* ---------- 영상 플레이스홀더 ---------- */
+
+.v4-video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-04);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--card-radius);
+  background: var(--brand-navy-strong);
+  color: var(--white);
+  text-align: center;
+  padding: var(--spacing-06);
+}
+
+.v4-video-placeholder p {
+  max-width: 480px;
+  font-size: var(--font-size-02);
+  line-height: var(--line-height-body);
+}
+
+.v4-video-note {
+  font-size: var(--font-size-01);
+  opacity: 0.7;
+}
+
+/* ---------- 교안 스테이지 ---------- */
+
+.v4-doc-content .content-sections {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-06);
+}
+
+.v4-doc-content h3 {
+  font-size: var(--font-size-03);
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: var(--spacing-04);
+  scroll-margin-top: 96px; /* sticky 상단 바 아래로 앵커 스크롤 */
+}
+
+.v4-doc-content .content-block {
+  margin-bottom: var(--spacing-05);
+}
+
+.v4-doc-content h4 {
+  font-size: var(--font-size-02);
+  font-weight: 600;
+  margin-bottom: var(--spacing-03);
+}
+
+.v4-doc-content ul {
+  list-style: disc;
+  padding-left: var(--spacing-06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+  color: var(--text-2);
+  line-height: var(--line-height-body);
+}
+
+/* ---------- 스테이지 공통 액션 ---------- */
+
+.v4-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+  margin-top: var(--spacing-06);
+  flex-wrap: wrap;
+}
+
+.v4-stage-complete {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  padding: var(--spacing-04) var(--spacing-06);
+  background: var(--brand-navy-strong);
+  color: var(--white);
+  font-size: var(--font-size-02);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--input-radius);
+  cursor: pointer;
+}
+
+.v4-stage-complete:hover:not(:disabled) {
+  background: var(--brand-navy);
+}
+
+.v4-stage-complete:disabled {
+  background: var(--bg-chip);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- 퀴즈 스테이지 ---------- */
+
+.v4-quiz-desc {
+  color: var(--text-3);
+  font-size: var(--font-size-02);
+  margin-bottom: var(--spacing-05);
+}
+
+.v4-quiz-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-06);
+}
+
+.v4-quiz-item {
+  border-top: 1px solid var(--border-1);
+  padding-top: var(--spacing-05);
+}
+
+.v4-quiz-text {
+  display: flex;
+  gap: var(--spacing-03);
+  font-size: var(--font-size-02);
+  line-height: var(--line-height-body);
+  color: var(--text-1);
+  margin-bottom: var(--spacing-04);
+}
+
+.v4-quiz-no {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-chip);
+  font-size: var(--font-size-01);
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.v4-quiz-choices {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-03);
+}
+
+.v4-quiz-choice {
+  width: 48px;
+  height: 48px;
+  font-size: var(--font-size-03);
+  font-weight: 700;
+  border: 2px solid var(--border-2);
+  border-radius: var(--card-radius);
+  background: var(--white);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.v4-quiz-choice:hover:not(:disabled) {
+  border-color: var(--action-blue);
+  color: var(--action-blue);
+}
+
+.v4-quiz-choice.chosen {
+  border-color: var(--brand-navy);
+  background: var(--brand-navy);
+  color: var(--white);
+}
+
+.v4-quiz-choice.answer {
+  border-color: var(--success-primary);
+  box-shadow: 0 0 0 2px var(--success-subtle);
+}
+
+.v4-quiz-choice:disabled {
+  cursor: default;
+}
+
+.v4-quiz-score {
+  font-size: var(--font-size-02);
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+/* ---------- 전환/인라인 퀴즈 카드 ---------- */
+
+.v4-transition-card {
+  max-width: 560px;
+  text-align: left;
+}
+
+.v4-transition-summary {
+  font-size: var(--font-size-02);
+  color: var(--text-2);
+  line-height: var(--line-height-body);
+}
+
+.v4-transition-meta {
+  margin-top: var(--spacing-03);
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+.v4-transition-cancel {
+  padding: var(--spacing-04) var(--spacing-05);
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  background: var(--white);
+  color: var(--text-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  cursor: pointer;
+}
+
+.v4-transition-cancel:hover {
+  border-color: var(--danger-primary);
+  color: var(--danger-strong);
+}
+
+.v4-transition-paused {
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+.v4-inline-quiz {
+  max-width: 560px;
+}
+
+.v4-inline-quiz .v4-quiz-text {
+  margin-bottom: var(--spacing-05);
+}
+
+.v4-inline-result {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-04);
+  margin-top: var(--spacing-05);
+  padding: var(--spacing-04);
+  background: var(--bg-section);
+  border-radius: var(--input-radius);
+}
+
+.v4-inline-result p {
+  font-size: var(--font-size-01);
+  color: var(--text-2);
+  line-height: var(--line-height-body);
+}
+
+/* ---------- 완료 화면 ---------- */
+
+.v4-focus-done {
+  align-self: center;
+  text-align: center;
+  padding: var(--spacing-09) var(--spacing-06);
+}
+
+.v4-done-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--success-subtle);
+  color: var(--success-strong);
+  margin-bottom: var(--spacing-05);
+}
+
+.v4-focus-done h2 {
+  font-size: var(--font-size-04);
+  font-weight: 700;
+  margin-bottom: var(--spacing-04);
+}
+
+.v4-focus-done p {
+  color: var(--text-3);
+  margin-bottom: var(--spacing-06);
+}
+
+.v4-done-cta {
+  display: inline-block;
+  padding: var(--spacing-04) var(--spacing-06);
+  background: var(--brand-navy-strong);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: var(--input-radius);
+  text-decoration: none;
+}
+
+/* ---------- Q&A 패널 (③-2) ---------- */
+
+.v4-qa-panel {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  align-self: flex-start;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 100px);
+}
+
+.v4-qa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-04) var(--spacing-05);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v4-qa-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  font-size: var(--font-size-02);
+  color: var(--brand-navy);
+}
+
+.v4-qa-head button {
+  border: none;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: var(--spacing-01);
+}
+
+.v4-qa-scope {
+  padding: var(--spacing-03) var(--spacing-05);
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+  background: var(--info-subtle);
+  line-height: var(--line-height-body);
+}
+
+.v4-qa-thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-05);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  min-height: 200px;
+}
+
+.v4-qa-suggestions p {
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+  margin-bottom: var(--spacing-03);
+}
+
+.v4-qa-suggestions button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: var(--spacing-03);
+  padding: var(--spacing-03) var(--spacing-04);
+  font-size: var(--font-size-01);
+  background: var(--bg-card);
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.v4-qa-suggestions button:hover {
+  border-color: var(--action-blue);
+  color: var(--action-blue);
+}
+
+.v4-qa-msg {
+  max-width: 90%;
+  padding: var(--spacing-03) var(--spacing-04);
+  border-radius: var(--card-radius);
+  font-size: var(--font-size-01);
+  line-height: var(--line-height-body);
+}
+
+.v4-qa-msg.user {
+  align-self: flex-end;
+  background: var(--brand-navy);
+  color: var(--white);
+}
+
+.v4-qa-msg.assistant {
+  align-self: flex-start;
+  background: var(--bg-card);
+  color: var(--text-2);
+}
+
+.v4-qa-msg.refusal {
+  background: var(--warning-subtle);
+  color: var(--warning-strong);
+}
+
+.v4-qa-msg.thinking p {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.v4-qa-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  margin-top: var(--spacing-03);
+  padding: var(--spacing-02) var(--spacing-03);
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  background: var(--white);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+  color: var(--info-strong);
+  cursor: pointer;
+}
+
+.v4-qa-source:hover {
+  border-color: var(--action-blue);
+}
+
+.v4-qa-input {
+  display: flex;
+  gap: var(--spacing-03);
+  padding: var(--spacing-04) var(--spacing-05);
+  border-top: 1px solid var(--border-1);
+}
+
+.v4-qa-input input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-03) var(--spacing-04);
+  font-size: var(--font-size-01);
+  border: 1px solid var(--border-2);
+  border-radius: var(--input-radius);
+}
+
+.v4-qa-input button {
+  padding: var(--spacing-03) var(--spacing-04);
+  font-size: var(--font-size-01);
+  font-weight: 700;
+  background: var(--brand-navy-strong);
+  color: var(--white);
+  border: none;
+  border-radius: var(--input-radius);
+  cursor: pointer;
+}
+
+.v4-qa-input button:disabled {
+  background: var(--bg-chip);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* .v4-ai-caveat는 v4.css(모든 v4 라우트 공통)에서 정의 */
+
+/* ---------- 반응형 ---------- */
+
+@media (max-width: 900px) {
+  .v4-focus-body {
+    flex-direction: column;
+    padding: var(--spacing-05);
+  }
+
+  .v4-qa-panel {
+    width: 100%;
+    position: static;
+    max-height: 420px;
+  }
+
+  .v4-stage-card {
+    padding: var(--spacing-05);
+  }
+
+  .v4-focus-position {
+    display: none;
+  }
+}

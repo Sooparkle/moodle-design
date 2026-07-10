@@ -1,0 +1,142 @@
+/* ============================================================
+   v4 공통 — 서브 허브·크롬 영역의 v4 고유 스타일.
+   토큰(tokens.css)은 그대로 공유한다(§2.5 "같은 제품" 유지).
+   몰입 셸은 focus.css, 워크스페이스는 workspace.css, 로비는 lobby.css.
+   ============================================================ */
+
+/* v4 허브 카드의 통합 화면 표기(01+03 등)가 길어도 줄바꿈 없이 */
+.page-home .home-no {
+  white-space: nowrap;
+}
+
+/* ---------- AI 공통 캐비엇 (③) ---------- */
+
+.v4-ai-caveat {
+  padding: var(--spacing-03) var(--spacing-05) var(--spacing-04);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ---------- ③-1 자연어 검색 (헤더 오버레이) ---------- */
+
+.v4-ai-search {
+  position: relative;
+}
+
+.v4-ai-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.v4-ai-search-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  min-width: 340px;
+  z-index: 60;
+  background: var(--white);
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+.v4-ai-thinking {
+  padding: var(--spacing-05);
+  font-size: var(--font-size-01);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.v4-ai-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-03) var(--spacing-05);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v4-ai-search-head strong {
+  font-size: var(--font-size-01);
+  color: var(--brand-navy);
+}
+
+.v4-ai-search-head button {
+  border: none;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: var(--spacing-01);
+}
+
+.v4-ai-answer {
+  padding: var(--spacing-04) var(--spacing-05);
+  font-size: var(--font-size-01);
+  line-height: var(--line-height-body);
+  color: var(--text-1);
+}
+
+.v4-ai-answer.fallback {
+  color: var(--text-3);
+}
+
+.v4-ai-courses {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+  padding: 0 var(--spacing-05) var(--spacing-04);
+}
+
+.v4-ai-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+  padding: var(--spacing-04);
+  border: 1px solid var(--border-1);
+  border-radius: var(--card-radius);
+  text-decoration: none;
+  color: var(--text-1);
+}
+
+.v4-ai-course-card:hover {
+  border-color: var(--action-blue);
+  background: var(--info-subtle);
+}
+
+.v4-ai-course-top {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-02);
+}
+
+.v4-ai-course-deadline {
+  margin-left: auto;
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+.v4-ai-course-title {
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.v4-ai-course-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-chip);
+  overflow: hidden;
+}
+
+.v4-ai-course-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--action-blue);
+}
+
+.v4-ai-course-percent {
+  font-size: 11px;
+  color: var(--text-3);
+}

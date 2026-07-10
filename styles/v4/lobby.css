@@ -1,0 +1,136 @@
+/* ============================================================
+   v4 로비 — 이어보기 배너 + 활동 목록(몰입 셸 진입 링크)
+   ============================================================ */
+
+/* ---------- 이어보기 배너 ---------- */
+
+.v4-resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-05);
+  padding: var(--spacing-06);
+  margin-bottom: var(--spacing-05);
+  background: var(--brand-navy);
+  border-radius: var(--card-radius);
+  color: var(--white);
+}
+
+.v4-resume-eyebrow {
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  opacity: 0.85;
+  margin-bottom: var(--spacing-02);
+}
+
+.v4-resume-title {
+  font-size: var(--font-size-03);
+  font-weight: 700;
+}
+
+.v4-resume-sub {
+  margin-top: var(--spacing-02);
+  font-size: var(--font-size-01);
+  opacity: 0.85;
+}
+
+.v4-resume-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  flex-shrink: 0;
+  padding: var(--spacing-04) var(--spacing-06);
+  background: var(--white);
+  color: var(--brand-navy);
+  font-size: var(--font-size-02);
+  font-weight: 700;
+  border-radius: var(--input-radius);
+  text-decoration: none;
+}
+
+.v4-resume-cta:hover {
+  background: var(--highlight-blue);
+  color: var(--white);
+}
+
+/* ---------- 로비 헤드 ---------- */
+
+.v4-lobby-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-04);
+  flex-wrap: wrap;
+}
+
+.v4-lobby-meta {
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+/* ---------- 활동 목록 ---------- */
+
+.v4-lobby-list {
+  list-style: none;
+  margin-top: var(--spacing-05);
+  border-top: 1px solid var(--border-1);
+}
+
+.v4-lobby-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-04);
+  padding: var(--spacing-04) var(--spacing-03);
+  border-bottom: 1px solid var(--border-1);
+  text-decoration: none;
+  color: var(--text-2);
+}
+
+.v4-lobby-row:hover {
+  background: var(--bg-card);
+}
+
+.v4-lobby-order {
+  width: 24px;
+  flex-shrink: 0;
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.v4-lobby-name {
+  flex: 1;
+  font-size: var(--font-size-02);
+  font-weight: 500;
+}
+
+.v4-lobby-duration {
+  flex-shrink: 0;
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
+
+.v4-lobby-status {
+  flex-shrink: 0;
+}
+
+.v4-status-done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-02);
+  font-size: var(--font-size-01);
+  font-weight: 600;
+  color: var(--success-strong);
+}
+
+.v4-lobby-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.v4-lobby-note {
+  margin-top: var(--spacing-05);
+  font-size: var(--font-size-01);
+  color: var(--text-3);
+}
