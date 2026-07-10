@@ -1,0 +1,275 @@
+/* ============================================================
+   v5 업무 보드형 — 상태/다음 행동 중심의 페이지 재해석
+   ============================================================ */
+
+.v5-board-page {
+  --board-border: #dfe6ef;
+}
+
+.v5-kanban,
+.v5-board-grid {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: var(--spacing-10);
+}
+
+.v5-kanban,
+.v5-board-grid.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-05);
+}
+
+.v5-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-05);
+}
+
+.v5-board-grid.two {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.v5-kanban-column,
+.v5-board-card {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--board-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 32, 92, 0.05);
+}
+
+.v5-kanban-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-04);
+  padding: var(--spacing-04);
+}
+
+.v5-kanban-head,
+.v5-board-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-03);
+}
+
+.v5-kanban-head {
+  padding: var(--spacing-02) var(--spacing-02) var(--spacing-03);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v5-kanban-head h2,
+.v5-board-card-head h2 {
+  font-size: var(--font-size-03);
+  line-height: 1.3;
+}
+
+.v5-board-card {
+  padding: var(--spacing-05);
+}
+
+.v5-board-card-head {
+  margin-bottom: var(--spacing-05);
+}
+
+.v5-board-card-head span {
+  color: var(--text-3);
+  font-size: var(--font-size-01);
+  font-weight: 700;
+}
+
+.v5-course-task,
+.v5-activity-task,
+.v5-question-task {
+  display: grid;
+  gap: var(--spacing-02);
+  padding: var(--spacing-04);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--text-1);
+  text-decoration: none;
+}
+
+.v5-course-task:hover {
+  border-color: var(--action-blue);
+  box-shadow: 0 8px 20px rgba(0, 123, 194, 0.12);
+}
+
+.v5-course-task strong,
+.v5-question-task strong {
+  line-height: 1.45;
+}
+
+.v5-course-task span,
+.v5-course-task small,
+.v5-question-task small {
+  color: var(--text-3);
+  font-size: var(--font-size-01);
+  line-height: 1.4;
+}
+
+.v5-decision-panel {
+  display: grid;
+  gap: var(--spacing-05);
+}
+
+.v5-decision-panel p {
+  color: var(--text-2);
+  line-height: var(--line-height-body);
+}
+
+.v5-decision-panel dl,
+.v5-console-defs {
+  display: grid;
+  gap: var(--spacing-03);
+}
+
+.v5-decision-panel dl div,
+.v5-console-defs div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--spacing-04);
+  padding: var(--spacing-03) 0;
+  border-bottom: 1px solid var(--border-1);
+}
+
+.v5-decision-panel dt,
+.v5-console-defs dt {
+  color: var(--text-3);
+  font-size: var(--font-size-01);
+  font-weight: 800;
+}
+
+.v5-decision-panel dd,
+.v5-console-defs dd {
+  min-width: 0;
+  color: var(--text-1);
+  font-size: var(--font-size-01);
+  line-height: 1.45;
+}
+
+.v5-curriculum-stack {
+  display: grid;
+  gap: var(--spacing-03);
+  list-style: none;
+}
+
+.v5-curriculum-stack li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-03);
+  padding: var(--spacing-04);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+}
+
+.v5-curriculum-stack li.current {
+  border-color: var(--warning-primary);
+  background: var(--warning-subtle);
+}
+
+.v5-curriculum-stack span {
+  color: var(--text-3);
+  font-size: var(--font-size-01);
+  font-weight: 800;
+}
+
+.v5-activity-task {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.v5-reading-preview {
+  display: grid;
+  gap: var(--spacing-05);
+}
+
+.v5-reading-preview h3 {
+  margin-bottom: var(--spacing-02);
+  color: var(--brand-navy);
+  font-size: var(--font-size-02);
+}
+
+.v5-reading-preview p {
+  color: var(--text-2);
+  font-size: var(--font-size-01);
+  line-height: var(--line-height-body);
+}
+
+.v5-check-list {
+  display: grid;
+  gap: var(--spacing-03);
+  list-style: none;
+}
+
+.v5-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-03);
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.v5-check-list svg {
+  margin-top: 3px;
+  color: var(--success-strong);
+  flex-shrink: 0;
+}
+
+.v5-question-slot {
+  display: grid;
+  gap: var(--spacing-04);
+}
+
+.v5-question-slot p {
+  color: var(--text-2);
+  line-height: var(--line-height-body);
+}
+
+.v5-question-slot div {
+  display: flex;
+  gap: var(--spacing-03);
+  flex-wrap: wrap;
+}
+
+.v5-question-slot button,
+.v5-score-box + button {
+  padding: var(--spacing-03) var(--spacing-04);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text-2);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v5-score-box {
+  display: grid;
+  gap: var(--spacing-02);
+  padding: var(--spacing-06);
+  border-radius: 8px;
+  background: var(--brand-navy-strong);
+  color: var(--white);
+}
+
+.v5-score-box strong {
+  font-size: var(--font-size-06);
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .v5-kanban,
+  .v5-board-grid,
+  .v5-board-grid.two,
+  .v5-board-grid.three {
+    width: min(100% - 32px, 680px);
+    grid-template-columns: 1fr;
+  }
+
+  .v5-curriculum-stack li {
+    grid-template-columns: 1fr;
+  }
+}
