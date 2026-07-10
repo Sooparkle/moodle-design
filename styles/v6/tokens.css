@@ -1,0 +1,23 @@
+.v6-theme {
+  --v6-green: #00c471;
+  --v6-green-action: #007a4d;
+  --v6-green-dark: #006f49;
+  --v6-green-soft: #e5f8ef;
+  --v6-green-line: #008f5a;
+  --v6-blue: #2563eb;
+  --v6-yellow: #f2b705;
+  --v6-red: #d94848;
+  --v6-red-action: #b42323;
+  --v6-ink: #1b1c1d;
+  --v6-text: #343a40;
+  --v6-sub: #5a626c;
+  --v6-muted: #66717d;
+  --v6-line: #5c6673;
+  --v6-line-strong: #3f4753;
+  --v6-bg: #eef1f4;
+  --v6-panel: #e3e8ec;
+  --v6-panel-strong: #d3dae0;
+  --v6-white: #ffffff;
+  --v6-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+  --v6-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 10px rgba(15, 23, 42, 0.07);
+}
