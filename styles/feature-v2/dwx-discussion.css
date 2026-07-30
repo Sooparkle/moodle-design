@@ -1,0 +1,231 @@
+/* dwx-discussion — v1 dw-discussion.css의 카드형/트위터풍 재해석(§10.3). 좌 70 : 우 30 유지.
+   무한스크롤·알고리즘 정렬·좋아요류 참여 신호는 도입하지 않는다
+   (exploration.md §2.2 — 3~4인 닫힌·저빈도 스레드에 애초에 맞지 않는 패턴, §1 축2 근거). */
+
+.dwx-claims-header {
+  margin-bottom: 20px;
+}
+
+.dwx-claims-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dwx-claims-title h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-claims-title button {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dwx-muted);
+}
+
+.dwx-claims-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.dwx-claim-card {
+  text-align: left;
+  border: 1px solid var(--dwx-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dwx-claim-card:hover {
+  border-color: var(--dwx-accent);
+}
+
+.dwx-claim-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dwx-claim-card strong {
+  font-size: 13px;
+  color: var(--dwx-accent);
+}
+
+.dwx-claim-card span {
+  font-size: 13px;
+  color: var(--dwx-text);
+  line-height: 1.5;
+}
+
+.dwx-discussion-grid {
+  display: grid;
+  grid-template-columns: 70fr 30fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dwx-thread h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+  margin-bottom: 12px;
+}
+
+.dwx-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.dwx-thread-post.reply {
+  margin-left: 32px;
+  border-left: 3px solid var(--dwx-accent-line);
+  background: var(--dwx-page-bg);
+}
+
+.dwx-thread-post-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.dwx-thread-author {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-thread-time {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dwx-thread-post p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dwx-text);
+}
+
+.dwx-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dwx-composer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dwx-composer-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dwx-text);
+}
+
+.dwx-optional-note {
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.dwx-composer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dwx-composer textarea {
+  width: 100%;
+  min-height: 72px;
+  font-size: 14px;
+  font-family: inherit;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--dwx-border);
+  background: var(--dwx-page-bg);
+  resize: vertical;
+}
+
+.dwx-summary-panel {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dwx-summary-board h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-summary-note {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.dwx-claim-overlay {
+  position: absolute;
+  inset: 12px;
+  border-color: var(--dwx-accent);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.dwx-claim-overlay-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dwx-claim-overlay-head strong {
+  flex: 1;
+}
+
+.dwx-claim-overlay-head button {
+  font-size: 12px;
+  color: var(--dwx-muted);
+}
+
+.dwx-claim-overlay p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dwx-text);
+  margin-bottom: 8px;
+}
+
+.dwx-claim-overlay-evidence {
+  color: var(--dwx-muted) !important;
+}
+
+@media (max-width: 900px) {
+  .dwx-discussion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dwx-claims-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 70%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .dwx-summary-panel {
+    position: static;
+  }
+}

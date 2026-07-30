@@ -1,0 +1,226 @@
+/* discussion — 소그룹 토론 (§10.3). 좌 70 : 우 30 */
+
+.dw-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dw-claims-header {
+  margin-bottom: 20px;
+}
+
+.dw-claims-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dw-claims-title h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.dw-claims-title button {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.dw-claims-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.dw-claim-card {
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dw-claim-card:hover {
+  border-color: #0d9488;
+}
+
+.dw-claim-card strong {
+  font-size: 13px;
+  color: #0d9488;
+}
+
+.dw-claim-card span {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.dw-discussion-grid {
+  display: grid;
+  grid-template-columns: 70fr 30fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.dw-thread h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.dw-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dw-thread-post {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dw-thread-post.reply {
+  margin-left: 28px;
+  background: #f9fafb;
+}
+
+.dw-thread-reply-mark {
+  color: #9ca3af;
+}
+
+.dw-thread-author {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.dw-thread-post p {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.dw-composer {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.dw-composer-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.dw-optional-note {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.dw-composer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dw-composer textarea {
+  width: 100%;
+  min-height: 72px;
+  font-size: 14px;
+  font-family: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.dw-summary-panel {
+  position: sticky;
+  top: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #fff;
+}
+
+.dw-summary-panel h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.dw-summary-note {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 14px;
+}
+
+.dw-claim-overlay {
+  position: absolute;
+  inset: 12px;
+  background: #fff;
+  border: 1px solid #0d9488;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  z-index: 10;
+}
+
+.dw-claim-overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dw-claim-overlay-head button {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.dw-claim-overlay p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.dw-claim-overlay-evidence {
+  color: #6b7280 !important;
+}
+
+@media (max-width: 900px) {
+  .dw-discussion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-claims-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 70%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .dw-summary-panel {
+    position: static;
+  }
+}

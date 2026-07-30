@@ -1,0 +1,699 @@
+/* ============================================================
+   feature/discuss-write-v2 — v1(styles/feature/discuss-write.css)의
+   카드형/트위터풍 재해석. v1과 마찬가지로 버전 브랜드 토큰과 무관한
+   독립 팔레트를 쓰되, v1의 teal 대신 blue 계열로 구분한다.
+   근거: docs/feature_discusswrite_discussion_v2_exploration.md §3.1 B × §3.2 ①
+   (참여 메커닉은 도입하지 않음 — 좋아요/카운트류 클래스는 존재하지 않는다)
+   ============================================================ */
+
+.dwx-hub,
+.dwx-shell {
+  --dwx-accent: #1d4ed8;
+  --dwx-accent-soft: #eff6ff;
+  --dwx-accent-line: #bfdbfe;
+  --dwx-ink: #0f172a;
+  --dwx-text: #334155;
+  --dwx-muted: #64748b;
+  --dwx-border: #e2e8f0;
+  --dwx-card-bg: #ffffff;
+  --dwx-page-bg: #f8fafc;
+}
+
+/* 설계 의도 툴팁 — 각 기능 컴포넌트가 왜 이렇게 만들어졌는지 hover/focus로 설명한다.
+   dwx-tip이 감싼 요소 위에 마우스를 올리거나(hover) 키보드로 포커스하면(focus-within) 말풍선이 뜬다. */
+
+.dwx-tip {
+  position: relative;
+  display: inline-flex;
+  cursor: help;
+}
+
+.dwx-tip-block {
+  display: block;
+  cursor: auto;
+}
+
+.dwx-tip:focus {
+  outline: none;
+}
+
+.dwx-tip-bubble {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: max-content;
+  max-width: 280px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--dwx-ink);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+}
+
+.dwx-tip-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 14px;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--dwx-ink);
+}
+
+.dwx-tip:hover > .dwx-tip-bubble,
+.dwx-tip:focus > .dwx-tip-bubble,
+.dwx-tip:focus-within > .dwx-tip-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dwx-hub {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.dwx-back {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dwx-muted);
+  margin-bottom: 32px;
+}
+
+.dwx-back:hover {
+  color: var(--dwx-ink);
+}
+
+.dwx-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dwx-accent);
+  margin-bottom: 12px;
+}
+
+.dwx-hub h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--dwx-ink);
+  letter-spacing: -0.02em;
+}
+
+.dwx-lede {
+  margin-top: 20px;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--dwx-text);
+  padding: 20px 24px;
+  border-left: 3px solid var(--dwx-accent);
+  background: var(--dwx-accent-soft);
+  border-radius: 0 16px 16px 0;
+}
+
+.dwx-lede-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--dwx-muted);
+  background: var(--dwx-page-bg);
+  border-left-color: var(--dwx-border);
+  padding: 14px 20px;
+}
+
+.dwx-lede code,
+.dwx-docs-note code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.dwx-hub-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.dwx-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--dwx-card-bg);
+  border: 1px solid var(--dwx-border);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.dwx-hub-card:hover {
+  border-color: var(--dwx-accent);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.12);
+  transform: translateY(-1px);
+}
+
+.dwx-hub-card-phase {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--dwx-accent);
+}
+
+.dwx-hub-card h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-hub-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dwx-muted);
+}
+
+.dwx-cta-inline {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dwx-accent);
+}
+
+@media (max-width: 640px) {
+  .dwx-hub {
+    padding: 48px 20px 72px;
+  }
+
+  .dwx-hub h1 {
+    font-size: 26px;
+  }
+}
+
+/* ============================================================
+   공통 셸·카드 컴포넌트 — draft/review/discussion/revise 4화면 공유
+   ============================================================ */
+
+.dwx-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 24px 96px;
+  background: var(--dwx-page-bg);
+}
+
+.dwx-shell-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dwx-back-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dwx-muted);
+}
+
+.dwx-back-link:hover {
+  color: var(--dwx-ink);
+}
+
+.dwx-shell-version-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--dwx-accent-soft);
+  color: var(--dwx-accent);
+  border: 1px solid var(--dwx-accent-line);
+}
+
+/* 카드 기본형 — 트위터풍 재해석의 기본 단위 */
+
+.dwx-card {
+  background: var(--dwx-card-bg);
+  border: 1px solid var(--dwx-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+/* 아바타 */
+
+.dwx-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.dwx-avatar-md {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.dwx-avatar-sm {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.dwx-avatar-a { background: #1d4ed8; }
+.dwx-avatar-b { background: #7c3aed; }
+.dwx-avatar-c { background: #0891b2; }
+.dwx-avatar-d { background: #c2410c; }
+.dwx-avatar-e { background: #15803d; }
+.dwx-avatar-f { background: #be185d; }
+
+/* 단계 스테퍼 — 세그먼트 탭 */
+
+.dwx-stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--dwx-card-bg);
+  border: 1px solid var(--dwx-border);
+  margin-bottom: 24px;
+}
+
+.dwx-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.dwx-step-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dwx-muted);
+}
+
+a.dwx-step-inner:hover {
+  background: var(--dwx-accent-soft);
+}
+
+.dwx-step-mark {
+  font-size: 10px;
+}
+
+.dwx-step-done .dwx-step-inner {
+  color: var(--dwx-accent);
+}
+
+.dwx-step-current .dwx-step-inner {
+  color: #fff;
+  background: var(--dwx-accent);
+  font-weight: 700;
+}
+
+.dwx-step-locked .dwx-step-inner {
+  color: #cbd5e1;
+  cursor: default;
+}
+
+.dwx-stepper-trailing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 게이트 카드 */
+
+.dwx-gate {
+  max-width: 560px;
+  margin: 40px auto;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.dwx-gate-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-gate-subtitle {
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dwx-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.dwx-gate-conditions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dwx-gate-conditions li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.dwx-gate-conditions li.done {
+  color: var(--dwx-ink);
+}
+
+.dwx-gate-conditions li.pending {
+  color: #94a3b8;
+}
+
+.dwx-gate-mark {
+  font-weight: 700;
+}
+
+.dwx-gate-conditions li.done .dwx-gate-mark {
+  color: var(--dwx-accent);
+}
+
+.dwx-gate-detail {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dwx-cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--dwx-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dwx-cta:hover {
+  background: #1e40af;
+}
+
+/* 상태 배지 3종 */
+
+.dwx-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dwx-badge-teal {
+  background: var(--dwx-accent-soft);
+  color: var(--dwx-accent);
+  border: 1px solid var(--dwx-accent-line);
+}
+
+.dwx-badge-amber {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.dwx-badge-gray {
+  background: #f1f5f9;
+  color: var(--dwx-muted);
+  border: 1px solid var(--dwx-border);
+}
+
+/* 예외/경고 카드 */
+
+.dwx-exception-missing {
+  border-style: dashed;
+  color: #94a3b8;
+}
+
+.dwx-exception-late {
+  border-left: 3px solid #d97706;
+  background: #fffbeb;
+}
+
+.dwx-exception-note {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dwx-exception-late .dwx-exception-note {
+  color: #b45309;
+}
+
+.dwx-warning-banner {
+  padding: 12px 18px;
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-radius: 14px;
+}
+
+/* 버전 칩 */
+
+.dwx-version-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--dwx-border);
+  color: var(--dwx-text);
+}
+
+.dwx-version-chip.readonly {
+  background: var(--dwx-page-bg);
+  color: #94a3b8;
+}
+
+.dwx-version-chip.active {
+  border-color: var(--dwx-accent);
+  color: var(--dwx-accent);
+  background: var(--dwx-accent-soft);
+}
+
+button.dwx-version-chip {
+  cursor: pointer;
+}
+
+/* 해시태그형 태그 칩 — 배경 없이 색 텍스트, exploration.md §3.2 ① 근거 */
+
+.dwx-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+button.dwx-tag-chip {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.dwx-tag-chip.selected,
+button.dwx-tag-chip:hover {
+  text-decoration: underline;
+}
+
+.dwx-tag-claim { color: var(--dwx-accent); }
+.dwx-tag-evidence { color: #0891b2; }
+.dwx-tag-question { color: #7c3aed; }
+.dwx-tag-counterexample { color: #c2410c; }
+.dwx-tag-summary { color: #475569; }
+.dwx-tag-position { color: #15803d; }
+
+/* 체크리스트 게이트 */
+
+.dwx-checklist ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dwx-checklist li {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dwx-checklist li.done {
+  color: var(--dwx-accent);
+}
+
+.dwx-checklist li.pending {
+  color: #94a3b8;
+}
+
+.dwx-checklist-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #b45309;
+}
+
+/* 데모 상태 토글 — DwDemoToggle과 자리·라벨로 구분(exploration.md §2.3) */
+
+.dwx-demo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid var(--dwx-border);
+}
+
+.dwx-demo-toggle-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  padding: 0 6px;
+}
+
+.dwx-demo-toggle button {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--dwx-muted);
+}
+
+.dwx-demo-toggle button.active {
+  background: #fff;
+  color: var(--dwx-accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* 화면 공통 헤더 */
+
+.dwx-screen-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dwx-screen-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--dwx-ink);
+  letter-spacing: -0.01em;
+}
+
+.dwx-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 공통 폼 필드 — 카드 내부 textarea */
+
+.dwx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dwx-text);
+}
+
+.dwx-field textarea,
+.dwx-field select {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dwx-ink);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--dwx-border);
+  background: var(--dwx-page-bg);
+  resize: vertical;
+  min-height: 64px;
+}
+
+.dwx-field textarea:disabled {
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.dwx-field textarea:focus,
+.dwx-field select:focus {
+  outline: none;
+  border-color: var(--dwx-accent);
+  background: #fff;
+}
+
+.dwx-submit-btn {
+  align-self: flex-start;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--dwx-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dwx-submit-btn:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.dwx-submit-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .dwx-shell {
+    padding: 20px 16px 72px;
+  }
+
+  .dwx-stepper-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dwx-screen-header {
+    flex-direction: column;
+  }
+}

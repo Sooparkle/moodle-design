@@ -1,0 +1,206 @@
+/* grade — 교수자 첨삭 (§10.5). 2열 비교 + 오버레이 보조 패널 */
+
+.dw-learner-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dw-learner-selector label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dw-learner-selector select {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.dw-grade-empty {
+  padding: 48px 24px;
+  text-align: center;
+  border: 1px dashed #d1d5db;
+  border-radius: 14px;
+  color: #9ca3af;
+}
+
+.dw-grade-empty p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.dw-grade-empty-note {
+  font-size: 12px;
+}
+
+.dw-grade-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.dw-grade-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.dw-panel-open-btn {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d9488;
+  border: 1px solid #99f6e4;
+  background: #f0fdfa;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.dw-rationale-summary {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+.dw-rubric {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 20px;
+}
+
+.dw-rubric h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.dw-rubric-note {
+  font-size: 12px;
+  color: #b45309;
+  margin: 6px 0 14px;
+}
+
+.dw-rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dw-rubric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.dw-rubric-item input {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.dw-rubric-total {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d9488;
+  margin-bottom: 16px;
+}
+
+.dw-rubric-total.warn {
+  color: #d97706;
+}
+
+/* 오버레이 보조 패널 */
+
+.dw-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 40;
+}
+
+.dw-side-panel {
+  width: min(420px, 100%);
+  height: 100%;
+  background: #fff;
+  box-shadow: -12px 0 32px rgba(15, 23, 42, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.dw-side-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dw-side-panel-head button {
+  font-size: 16px;
+  color: #9ca3af;
+}
+
+.dw-side-panel-body {
+  padding: 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dw-log-post {
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dw-log-post:hover {
+  border-color: #0d9488;
+}
+
+.dw-log-post p {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #374151;
+}
+
+@media (max-width: 900px) {
+  .dw-grade-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-side-panel {
+    width: 100%;
+  }
+}

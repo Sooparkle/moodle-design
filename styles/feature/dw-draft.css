@@ -1,0 +1,255 @@
+/* draft — 영상 근거 + 초안 (§10.1). 좌 55 : 우 45 2-pane */
+
+.dw-draft-late-frame {
+  border: 2px solid #d97706;
+  border-radius: 16px;
+  padding: 16px;
+  background: #fffbeb;
+}
+
+.dw-draft-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.dw-draft-video {
+  position: sticky;
+  top: 20px;
+}
+
+.dw-video-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111827;
+  color: #fff;
+}
+
+.dw-video-thumb {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #1f2937, #0f172a);
+}
+
+.dw-video-progress {
+  position: relative;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dw-video-progress-bar {
+  height: 100%;
+  background: #0d9488;
+}
+
+.dw-video-time {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dw-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.dw-video-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+}
+
+.dw-video-quote-btn {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #0d9488;
+  color: #fff;
+}
+
+.dw-video-quote-btn:hover {
+  background: #0f766e;
+}
+
+.dw-draft-writer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dw-quote-list h2,
+.dw-draft-form h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.dw-quote-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.dw-quote-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dw-quote-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d9488;
+}
+
+.dw-quote-head select {
+  font-size: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: #6b7280;
+}
+
+.dw-quote-field {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.dw-quote-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  min-height: 44px;
+  font-size: 13px;
+  font-family: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  resize: vertical;
+}
+
+.dw-draft-form {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 20px;
+}
+
+.dw-form-field {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.dw-form-field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-height: 64px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 400;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  resize: vertical;
+}
+
+.dw-form-field textarea:focus {
+  outline: none;
+  border-color: #0d9488;
+}
+
+.dw-quote-chip {
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0d9488;
+  background: #f0fdfa;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.dw-draft-gate {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.dw-char-progress {
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+.dw-char-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  overflow: hidden;
+}
+
+.dw-char-bar-fill {
+  height: 100%;
+  background: #0d9488;
+}
+
+.dw-char-bar-fill.warn {
+  background: #f59e0b;
+}
+
+.dw-char-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.dw-submit-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0d9488;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dw-submit-btn:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.dw-submit-btn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .dw-draft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-draft-video {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+}

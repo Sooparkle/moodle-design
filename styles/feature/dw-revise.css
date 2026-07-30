@@ -1,0 +1,209 @@
+/* revise — 수정 글쓰기 (§10.4). 좌 50 : 우 50 Before/After */
+
+.dw-version-timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dw-version-arrow {
+  color: #d1d5db;
+}
+
+.dw-version-note {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.dw-mobile-segment {
+  display: none;
+}
+
+.dw-revise-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dw-revise-pane {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.dw-revise-pane.readonly {
+  background: #f9fafb;
+}
+
+.dw-pane-v2 {
+  background: #fff;
+}
+
+.dw-revise-pane h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.dw-readonly-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+}
+
+.dw-revise-pane dl {
+  display: grid;
+  gap: 4px;
+}
+
+.dw-revise-pane dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  margin-top: 10px;
+}
+
+.dw-revise-pane dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.dw-pane-v2 .dw-form-field {
+  margin-bottom: 12px;
+}
+
+.dw-ref-panel {
+  margin: 24px 0;
+}
+
+.dw-ref-toggle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  padding: 10px 0;
+}
+
+.dw-ref-drawer {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #f9fafb;
+  margin-top: 8px;
+}
+
+.dw-ref-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dw-ref-tabs button {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+}
+
+.dw-ref-tabs button.active {
+  border-color: #0d9488;
+  color: #0d9488;
+}
+
+.dw-ref-content p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.dw-ref-sub {
+  color: #6b7280 !important;
+  font-size: 12px !important;
+}
+
+.dw-rationale {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 20px;
+}
+
+.dw-rationale h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.dw-reason-radios {
+  border: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.dw-reason-radios legend {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.dw-reason-radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.dw-reason-note {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .dw-mobile-segment {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .dw-mobile-segment button {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #6b7280;
+  }
+
+  .dw-mobile-segment button.active {
+    border-color: #0d9488;
+    color: #0d9488;
+    background: #f0fdfa;
+  }
+
+  .dw-revise-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-revise-compare[data-mobile-view="v1"] .dw-pane-v2 {
+    display: none;
+  }
+
+  .dw-revise-compare[data-mobile-view="v2"] .dw-pane-v1 {
+    display: none;
+  }
+}

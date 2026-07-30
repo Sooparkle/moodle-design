@@ -1,0 +1,125 @@
+/* review — 동료평가 (§10.2). 좌 65 : 우 35 */
+
+.dw-exception-detail {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.dw-review-grid {
+  display: grid;
+  grid-template-columns: 65fr 35fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.dw-review-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.dw-review-tabs button {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #6b7280;
+}
+
+.dw-review-tabs button.active {
+  border-color: #0d9488;
+  color: #0d9488;
+  background: #f0fdfa;
+}
+
+.dw-anonymous-switch {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.dw-draft-reader {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #fff;
+}
+
+.dw-draft-reader h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.dw-draft-reader dl {
+  display: grid;
+  gap: 4px 16px;
+}
+
+.dw-draft-reader dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d9488;
+  margin-top: 10px;
+}
+
+.dw-draft-reader dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.dw-review-form-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px 22px;
+  background: #fff;
+  position: sticky;
+  top: 20px;
+}
+
+.dw-review-form-panel h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.dw-review-gate-widget {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.dw-review-gate-widget .dw-gate-cta {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .dw-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-review-form-panel {
+    position: static;
+  }
+}

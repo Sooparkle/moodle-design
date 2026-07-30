@@ -1,0 +1,190 @@
+/* dwx-draft — v1 dw-draft.css의 카드형 재해석(§10.1). 좌 55 : 우 45 2-pane은 유지하고,
+   각 섹션을 독립 카드로 분리했다. */
+
+.dwx-draft-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dwx-video-card {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dwx-video-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f172a;
+  color: #fff;
+}
+
+.dwx-video-thumb {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+.dwx-video-progress {
+  position: relative;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dwx-video-progress-bar {
+  height: 100%;
+  background: var(--dwx-accent);
+}
+
+.dwx-video-time {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.dwx-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.dwx-video-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+}
+
+.dwx-video-quote-btn {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--dwx-accent);
+  color: #fff;
+}
+
+.dwx-video-quote-btn:hover {
+  background: #1e40af;
+}
+
+.dwx-quote-list h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+  margin-bottom: 10px;
+}
+
+.dwx-quote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dwx-quote-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dwx-quote-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dwx-accent);
+}
+
+.dwx-quote-head select {
+  margin-left: auto;
+  font-size: 12px;
+  border: 1px solid var(--dwx-border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: var(--dwx-muted);
+  background: #fff;
+}
+
+.dwx-quote-chip {
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dwx-accent);
+  background: var(--dwx-accent-soft);
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.dwx-draft-writer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dwx-composer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dwx-composer-head h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-draft-composer,
+.dwx-draft-gate {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dwx-char-progress {
+  margin: 4px 0;
+}
+
+.dwx-char-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.dwx-char-bar-fill {
+  height: 100%;
+  background: var(--dwx-accent);
+}
+
+.dwx-char-bar-fill.warn {
+  background: #f59e0b;
+}
+
+.dwx-char-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  .dwx-draft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dwx-video-card {
+    position: static;
+  }
+}

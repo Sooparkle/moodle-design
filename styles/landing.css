@@ -116,6 +116,85 @@ a.version-card:hover {
   color: #6366f1;
 }
 
+.feature-section {
+  margin-top: 96px;
+  padding-top: 48px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.feature-section-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.feature-section .landing-desc {
+  margin-top: 12px;
+}
+
+.feature-motivation {
+  margin-top: 24px;
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #374151;
+  padding: 18px 22px;
+  border-left: 3px solid #6366f1;
+  background: #eef2ff;
+  border-radius: 0 12px 12px 0;
+}
+
+.feature-source-video {
+  margin-top: 32px;
+  max-width: 720px;
+}
+
+.feature-source-video h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.feature-source-video-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+.feature-video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111827;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.feature-video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.feature-section .version-grid {
+  margin-top: 40px;
+}
+
+.version-card.feature-card {
+  border-style: dashed;
+  background: #fafaff;
+}
+
+a.version-card.feature-card:hover {
+  border-style: solid;
+}
+
 @media (max-width: 640px) {
   .landing-page {
     padding: 56px 20px 72px;
@@ -123,5 +202,14 @@ a.version-card:hover {
 
   .landing-page h1 {
     font-size: 26px;
+  }
+
+  .feature-section {
+    margin-top: 64px;
+    padding-top: 32px;
+  }
+
+  .feature-section-title {
+    font-size: 22px;
   }
 }

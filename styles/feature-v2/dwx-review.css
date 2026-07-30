@@ -1,0 +1,119 @@
+/* dwx-review — v1 dw-review.css의 카드형 재해석(§10.2). 좌 65 : 우 35 유지. */
+
+.dwx-exception-detail {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--dwx-muted);
+}
+
+.dwx-review-grid {
+  display: grid;
+  grid-template-columns: 65fr 35fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dwx-review-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.dwx-review-tabs button {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--dwx-border);
+  background: #fff;
+  color: var(--dwx-muted);
+}
+
+.dwx-review-tabs button.active {
+  border-color: var(--dwx-accent);
+  color: var(--dwx-accent);
+  background: var(--dwx-accent-soft);
+}
+
+.dwx-anonymous-switch {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dwx-muted);
+}
+
+.dwx-draft-reader-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dwx-draft-reader h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-draft-reader dl {
+  display: grid;
+  gap: 4px 16px;
+}
+
+.dwx-draft-reader dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dwx-accent);
+  margin-top: 10px;
+}
+
+.dwx-draft-reader dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dwx-text);
+}
+
+.dwx-review-form-panel {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dwx-review-form-panel h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dwx-ink);
+}
+
+.dwx-review-gate-widget {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dwx-text);
+}
+
+.dwx-review-gate-widget .dwx-cta {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .dwx-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dwx-review-form-panel {
+    position: static;
+  }
+}
